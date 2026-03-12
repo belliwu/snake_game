@@ -1,0 +1,13 @@
+{
+  "name": "snake_game",
+  "version": "1.0.0",
+  "description": "A classic snake game served via a simple Node.js HTTP server.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "belliwu",
+  "license": "ISC"
+}
