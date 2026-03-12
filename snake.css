@@ -36,6 +36,40 @@ h1 {
   font-weight: bold;
 }
 
+#speed-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#speed {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 90px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2a3f6e;
+  outline: none;
+  cursor: pointer;
+}
+
+#speed::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4ecca3;
+  box-shadow: 0 0 6px #4ecca3aa;
+  cursor: pointer;
+}
+
+#speed-label {
+  color: #4ecca3;
+  font-weight: bold;
+  min-width: 1ch;
+}
+
 canvas {
   border: 3px solid #4ecca3;
   border-radius: 4px;

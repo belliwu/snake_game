@@ -3,6 +3,11 @@ const ctx = canvas.getContext("2d");
 const scoreEl = document.getElementById("score");
 const bestEl = document.getElementById("best");
 const messageEl = document.getElementById("message");
+const speedEl = document.getElementById("speed");
+const speedLabelEl = document.getElementById("speed-label");
+
+// Speed level 0~5 → interval in ms (slower → higher ms)
+const SPEED_MS = [400, 280, 180, 120, 75, 45];
 
 const CELL = 20;
 const COLS = canvas.width / CELL;
@@ -34,7 +39,7 @@ function init() {
   paused = false;
   messageEl.innerHTML = "";
   clearInterval(loopId);
-  loopId = setInterval(tick, 120);
+  loopId = setInterval(tick, SPEED_MS[+speedEl.value]);
 }
 
 function placeFood() {
@@ -245,6 +250,14 @@ superFood = { x: 10, y: 5 };
 growPending = 0;
 draw();
 
+speedEl.addEventListener("input", () => {
+  speedLabelEl.textContent = speedEl.value;
+  if (running && !paused) {
+    clearInterval(loopId);
+    loopId = setInterval(tick, SPEED_MS[+speedEl.value]);
+  }
+});
+
 document.addEventListener("keydown", (e) => {
   if (!running) {
     if (e.key === "Enter" || e.key === " ") {
@@ -262,7 +275,7 @@ document.addEventListener("keydown", (e) => {
       draw();
     } else {
       messageEl.innerHTML = "";
-      loopId = setInterval(tick, 120);
+      loopId = setInterval(tick, SPEED_MS[+speedEl.value]);
     }
     return;
   }
